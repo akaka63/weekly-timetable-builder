@@ -118,7 +118,7 @@ export function Schedule() {
     <div className="split equal">
       <section className="panel stack">
         <h2>科目</h2>
-        <form className="row" onSubmit={addSubject}>
+        <form className="row subject-form" onSubmit={addSubject}>
           <Field label="科目名"><input maxLength={30} required value={newName} onChange={event => setNewName(event.target.value)} placeholder="例：国語" /></Field>
           <button type="submit">追加</button>
         </form>
@@ -135,7 +135,7 @@ export function Schedule() {
       </section>
       <section className="panel stack">
         <h2>授業枠</h2>
-        <div className="row">
+        <div className="weekdays" role="group" aria-label="授業のある曜日">
           {weekdays.map((day, i) => <label key={day} className="check">
             <input type="checkbox" checked={days.includes(i)} onChange={event =>
               updateAvailable(event.target.checked ? [...days, i] : days.filter(value => value !== i), periods)
@@ -160,10 +160,10 @@ export function Schedule() {
         <p className={'status' + (error ? ' warn' : '')} aria-live="polite">{error || status}</p>
       </section>
     </div>
-    <section className="panel">
+    <section className="panel schedule-panel">
       <h2>週間時間割</h2>
       <p className="muted">「除外」を選ぶと、その枠には配置されません。科目は各枠で編集できます。</p>
-      {days.length ? <div className="scroll" tabIndex={0}><table className="schedule">
+      {days.length ? <div className="scroll" tabIndex={0} role="region" aria-label="週間時間割の表"><table className="schedule">
         <thead><tr><th>時限</th>{activeDays(days).map(day => <th key={day}>{weekdays[day]}</th>)}</tr></thead>
         <tbody>{Array.from({ length: periods }, (_, period) => <tr key={period}>
           <th>{period + 1}限<br />{timeLabel(start, minutes, period)}–{timeLabel(start, minutes, period + 1)}</th>
