@@ -39,6 +39,18 @@ function makeAssignments(subjects, slots) {
   return next;
 }
 
+function downloadCsv(filename, rows) {
+  const quote = value => {
+    const text = String(value);
+    const safe = typeof value === 'string' && /^[\t\r\n ]*[=+\-@]/.test(text) ? "'" + text : text;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const csv = rows.map(row => row.map(quote).join(',')).join('\r\n');
+  const href = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
 export function Schedule() {
   const [subjects, setSubjects] = useState(initialSubjects);
   const [newName, setNewName] = useState('');
@@ -114,6 +126,21 @@ export function Schedule() {
     setError('');
   }
 
+  function exportSchedule() {
+    const visibleDays = activeDays(days);
+    const subjectById = new Map(subjects.map(subject => [subject.id, subject.name]));
+    downloadCsv('weekly-timetable.csv', [
+      ['時限', '開始', '終了', ...visibleDays.map(day => weekdays[day])],
+      ...Array.from({ length: periods }, (_, period) => [
+        period + 1, timeLabel(start, minutes, period), timeLabel(start, minutes, period + 1),
+        ...visibleDays.map(day => {
+          const key = slotKey(day, period);
+          return exclusions.has(key) ? '除外' : subjectById.get(assignments.get(key)) ?? '';
+        }),
+      ]),
+    ]);
+  }
+
   return <>
     <div className="split equal">
       <section className="panel stack">
@@ -161,7 +188,7 @@ export function Schedule() {
       </section>
     </div>
     <section className="panel schedule-panel">
-      <h2>週間時間割</h2>
+      <div className="panel-head"><h2>週間時間割</h2><button type="button" onClick={exportSchedule} disabled={!days.length}>時間割をCSVで保存</button></div>
       <p className="muted">「除外」を選ぶと、その枠には配置されません。科目は各枠で編集できます。</p>
       {days.length ? <div className="scroll" tabIndex={0} role="region" aria-label="週間時間割の表"><table className="schedule">
         <thead><tr><th>時限</th>{activeDays(days).map(day => <th key={day}>{weekdays[day]}</th>)}</tr></thead>

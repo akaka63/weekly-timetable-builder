@@ -212,3 +212,15 @@ td input[type=number] { width: 4.5em; }
   .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
   .apphead > :last-child { grid-row: 1; grid-column: 2; }
 }
+
+:root { background: #f7f2e7; color: var(--ink); --accent: #775817; --surface: #fffdf7; --well: #ffffff; --line: #e2d7bd; --soft-line: #e2d7bd; }
+:root { color-scheme: light; --accent-ink: #fff; --danger: #982f22; --positive: #235b40; --ink: #24313c; --muted: #52616b; --dim: #636b73; }
+.apphead::before { opacity: .55; }
+button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 10%, var(--well)); }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #15202a); }
+th { background: color-mix(in srgb, var(--line) 60%, var(--well)); }
+tbody tr:hover td { background-color: #182f4610; }
+.status.warn, p.warn { background: #fbe4db; }
+.scroll { scrollbar-color: #77848a var(--well); }
+
+.apphead{background:linear-gradient(110deg,#f8dfac,#fff6df)}.schedule th:first-child{background:#efe7d2}.schedule td.blocked{background:#e8dcc3}.weekdays .check:has(input:checked){border-color:#9e813d;color:#725215}.schedule-panel select{min-width:88px}@media(min-width:920px){main.wrap{display:grid;grid-template-columns:minmax(245px,.8fr) minmax(0,2.1fr);align-items:start;gap:0 16px}main.wrap>.apphead{grid-column:1 / -1}main.wrap>.split.equal{display:block}.schedule-panel{min-height:440px}}
